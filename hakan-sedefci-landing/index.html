@@ -1,0 +1,2561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hakan Sedefci — Trade Crypto With AI on OneBullEx</title>
+    <meta name="description" content="Hakan Sedefci's AI trading system runs 24/7 on the OneBullEx exchange. Spot, futures, 100+ cryptos. No experience needed.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --gold: #F5C842;
+            --gold-light: #FFE082;
+            --gold-dark: #C9A227;
+            --gold-glow: rgba(245, 200, 66, 0.4);
+            --bg: #0B0E11;
+            --bg-elev: #161A1F;
+            --bg-card: #1E2329;
+            --bg-card-hover: #252A31;
+            --text: #FFFFFF;
+            --text-dim: #B7BDC6;
+            --text-mute: #707A8A;
+            --border: rgba(255,255,255,0.08);
+            --border-light: rgba(255,255,255,0.12);
+            --green: #09A76A;
+            --green-bright: #02C076;
+            --green-soft: rgba(9, 167, 106, 0.15);
+            --red: #F6465D;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+            cursor: default;
+        }
+
+        /* ===== SPOTLIGHT CURSOR ===== */
+        .spotlight {
+            position: fixed;
+            top: 0; left: 0;
+            width: 600px; height: 600px;
+            background: radial-gradient(circle, rgba(212,175,55,0.08) 0%, transparent 60%);
+            pointer-events: none;
+            z-index: 1;
+            transform: translate(-50%, -50%);
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            mix-blend-mode: screen;
+        }
+
+        /* ===== GRID BACKGROUND ===== */
+        .grid-bg {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: 0;
+            background-image:
+                linear-gradient(rgba(245,200,66,0.06) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(245,200,66,0.06) 1px, transparent 1px);
+            background-size: 60px 60px;
+            mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 0%, transparent 80%);
+            -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 0%, transparent 80%);
+            pointer-events: none;
+        }
+
+        /* ===== GLOW ORBS ===== */
+        .orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(100px);
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.8;
+        }
+        .orb-1 { top: 0%; left: -5%; width: 600px; height: 600px; background: rgba(245,200,66,0.18); animation: float-orb 20s ease-in-out infinite; }
+        .orb-2 { top: 35%; right: -10%; width: 700px; height: 700px; background: rgba(9,167,106,0.10); animation: float-orb 25s ease-in-out infinite reverse; }
+        .orb-3 { bottom: 5%; left: 25%; width: 500px; height: 500px; background: rgba(245,200,66,0.12); animation: float-orb 30s ease-in-out infinite; }
+
+        @keyframes float-orb {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(40px, -50px) scale(1.1); }
+            66% { transform: translate(-30px, 40px) scale(0.9); }
+        }
+
+        /* ===== CONTAINER ===== */
+        .wrap {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 24px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* ===== TOP BAR ===== */
+        .topbar {
+            background: linear-gradient(90deg, var(--gold-dark), var(--gold), var(--gold-light), var(--gold), var(--gold-dark));
+            background-size: 200% 100%;
+            text-align: center;
+            padding: 10px 20px;
+            font-size: 11px;
+            font-weight: 800;
+            color: #000;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            position: relative;
+            z-index: 10;
+            animation: gradient-shift 5s ease infinite;
+        }
+
+        @keyframes gradient-shift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        /* ===== HEADER ===== */
+        .header {
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: rgba(0,0,0,0.7);
+            backdrop-filter: blur(24px) saturate(180%);
+            -webkit-backdrop-filter: blur(24px) saturate(180%);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .header-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-logo {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #000;
+            font-weight: 900;
+            font-size: 18px;
+            box-shadow: 0 0 24px rgba(212,175,55,0.4);
+        }
+
+        .brand-name {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .brand-name .sep {
+            color: var(--text-mute);
+            font-weight: 300;
+        }
+
+        .nav-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            color: var(--text);
+            padding: 10px 18px;
+            border-radius: 100px;
+            font-size: 13px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .nav-cta:hover {
+            background: rgba(212,175,55,0.1);
+            border-color: var(--gold);
+        }
+
+        .nav-cta svg { width: 14px; height: 14px; fill: var(--green); }
+        .nav-cta.tg svg { fill: #29A9EB; }
+
+        .nav-group {
+            display: flex;
+            gap: 8px;
+        }
+
+        .cta-telegram {
+            background: linear-gradient(135deg, #29A9EB, #1E96D8);
+            color: #fff;
+            box-shadow:
+                0 10px 30px rgba(41,169,235,0.3),
+                0 0 0 1px rgba(41,169,235,0.3),
+                inset 0 1px 0 rgba(255,255,255,0.3);
+        }
+
+        .cta-telegram:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow:
+                0 15px 40px rgba(41,169,235,0.45),
+                0 0 0 1px rgba(41,169,235,0.5),
+                inset 0 1px 0 rgba(255,255,255,0.3);
+        }
+
+        .cta-telegram svg { fill: #fff; }
+
+        .cta-telegram::after {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: left 0.6s;
+        }
+
+        .cta-telegram:hover::after {
+            left: 100%;
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            position: relative;
+            padding: 80px 24px 60px;
+            text-align: center;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-banner {
+            width: 100%;
+            max-width: 900px;
+            margin: 0 auto 50px;
+            border-radius: 24px;
+            overflow: hidden;
+            border: 1px solid rgba(245,200,66,0.25);
+            background: linear-gradient(135deg, #14161B 0%, #1E1B0F 100%);
+            box-shadow:
+                0 30px 80px rgba(0,0,0,0.5),
+                0 0 80px rgba(245,200,66,0.18),
+                inset 0 0 0 1px rgba(255,255,255,0.04);
+            opacity: 0;
+            transform: translateY(30px) scale(0.95);
+            animation: heroFadeIn 1.2s 0.1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            position: relative;
+        }
+
+        .hero-banner::before {
+            content: '';
+            position: absolute;
+            top: -50%; right: -20%;
+            width: 80%; height: 200%;
+            background: radial-gradient(circle, rgba(245,200,66,0.15), transparent 60%);
+            pointer-events: none;
+        }
+
+        .banner-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 32px;
+            padding: 48px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .banner-left { text-align: left; }
+
+        .banner-bull-logo {
+            height: 44px;
+            width: auto;
+            margin-bottom: 24px;
+            filter: drop-shadow(0 0 12px rgba(245,200,66,0.4));
+        }
+
+        .banner-tagline {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 44px;
+            font-weight: 800;
+            line-height: 1;
+            letter-spacing: -1.5px;
+            margin-bottom: 16px;
+        }
+
+        .banner-line {
+            display: block;
+            color: #fff;
+        }
+
+        .banner-sub {
+            font-size: 14px;
+            color: var(--text-dim);
+            font-weight: 500;
+            margin-bottom: 24px;
+            line-height: 1.5;
+        }
+
+        .banner-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .banner-pill {
+            background: rgba(245,200,66,0.08);
+            border: 1px solid rgba(245,200,66,0.2);
+            color: var(--gold-light);
+            padding: 6px 12px;
+            border-radius: 100px;
+            font-size: 12px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .banner-right {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .banner-app {
+            max-width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+        }
+
+        @keyframes heroFadeIn {
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .live-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(0,255,136,0.06);
+            border: 1px solid rgba(0,255,136,0.2);
+            padding: 10px 20px;
+            border-radius: 100px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--green);
+            margin-bottom: 32px;
+            opacity: 0;
+            animation: fadeUp 0.8s 0.3s forwards;
+            box-shadow: 0 0 20px rgba(0,255,136,0.1);
+        }
+
+        .pulse {
+            width: 8px; height: 8px;
+            background: var(--green);
+            border-radius: 50%;
+            position: relative;
+        }
+
+        .pulse::before {
+            content: '';
+            position: absolute;
+            inset: -4px;
+            border-radius: 50%;
+            background: var(--green);
+            opacity: 0.4;
+            animation: pulse-ring 1.5s ease-out infinite;
+        }
+
+        @keyframes pulse-ring {
+            0% { transform: scale(0.5); opacity: 0.6; }
+            100% { transform: scale(2.5); opacity: 0; }
+        }
+
+        .hero h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(40px, 8vw, 84px);
+            font-weight: 700;
+            line-height: 0.98;
+            letter-spacing: -3px;
+            max-width: 900px;
+            margin: 0 auto 32px;
+            opacity: 0;
+            animation: fadeUp 1s 0.5s forwards;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #FFFFFF 0%, var(--gold-light) 40%, var(--gold) 80%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero h1 .accent {
+            display: block;
+            background: linear-gradient(135deg, var(--gold-light), var(--gold), var(--gold-dark));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            position: relative;
+        }
+
+        .hero-sub {
+            font-size: clamp(16px, 2vw, 20px);
+            color: var(--text-dim);
+            max-width: 600px;
+            margin: 0 auto 48px;
+            font-weight: 300;
+            line-height: 1.6;
+            opacity: 0;
+            animation: fadeUp 1s 0.7s forwards;
+        }
+
+        .hakan-block {
+            margin-bottom: 48px;
+            opacity: 0;
+            animation: fadeScale 1s 0.6s forwards;
+        }
+
+        .hakan-img {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--gold);
+            box-shadow:
+                0 0 0 8px rgba(212,175,55,0.08),
+                0 0 60px rgba(212,175,55,0.25),
+                0 20px 40px rgba(0,0,0,0.4);
+            display: block;
+            margin: 0 auto 14px;
+            animation: float-hakan 6s ease-in-out infinite;
+        }
+
+        @keyframes float-hakan {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        .hakan-name {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 17px;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .cta-row {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+            opacity: 0;
+            animation: fadeUp 1s 0.9s forwards;
+        }
+
+        .cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 18px 36px;
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            border-radius: 100px;
+            text-decoration: none;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+            overflow: hidden;
+            border: none;
+            cursor: pointer;
+        }
+
+        .cta-primary {
+            background: linear-gradient(135deg, var(--gold), var(--gold-light));
+            color: #000;
+            box-shadow:
+                0 10px 30px rgba(212,175,55,0.3),
+                0 0 0 1px rgba(212,175,55,0.3),
+                inset 0 1px 0 rgba(255,255,255,0.4);
+        }
+
+        .cta-primary:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow:
+                0 15px 40px rgba(212,175,55,0.45),
+                0 0 0 1px rgba(212,175,55,0.5),
+                inset 0 1px 0 rgba(255,255,255,0.4);
+        }
+
+        .cta-primary::after {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: left 0.6s;
+        }
+
+        .cta-primary:hover::after {
+            left: 100%;
+        }
+
+        .cta-secondary {
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            color: var(--text);
+        }
+
+        .cta-secondary:hover {
+            border-color: var(--gold);
+            background: rgba(212,175,55,0.05);
+        }
+
+        .cta svg { width: 18px; height: 18px; }
+        .cta-primary svg { fill: #000; }
+        .cta-secondary svg { fill: var(--green); }
+
+        .hero-note {
+            margin-top: 24px;
+            font-size: 13px;
+            color: var(--text-mute);
+            opacity: 0;
+            animation: fadeUp 1s 1.1s forwards;
+        }
+
+        /* ===== TICKER ===== */
+        .ticker-section {
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            background: rgba(255,255,255,0.01);
+            padding: 20px 0;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .ticker-section::before, .ticker-section::after {
+            content: '';
+            position: absolute;
+            top: 0; bottom: 0;
+            width: 100px;
+            z-index: 2;
+            pointer-events: none;
+        }
+        .ticker-section::before { left: 0; background: linear-gradient(90deg, var(--bg), transparent); }
+        .ticker-section::after { right: 0; background: linear-gradient(-90deg, var(--bg), transparent); }
+
+        .ticker {
+            display: flex;
+            gap: 60px;
+            white-space: nowrap;
+            animation: ticker-scroll 35s linear infinite;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 14px;
+            color: var(--text-dim);
+        }
+
+        .ticker-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .ticker-symbol {
+            color: var(--text);
+            font-weight: 600;
+        }
+
+        .ticker-up { color: var(--green); }
+        .ticker-down { color: var(--red); }
+
+        @keyframes ticker-scroll {
+            from { transform: translateX(0); }
+            to { transform: translateX(-50%); }
+        }
+
+        /* ===== DASHBOARD VISUAL ===== */
+        .dashboard-section {
+            padding: 100px 24px 60px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .dashboard {
+            max-width: 980px;
+            margin: 0 auto;
+            background: var(--bg-elev);
+            border: 1px solid var(--border-light);
+            border-radius: 20px;
+            padding: 28px;
+            box-shadow:
+                0 30px 80px rgba(0,0,0,0.5),
+                inset 0 1px 0 rgba(255,255,255,0.05);
+            position: relative;
+        }
+
+        .dashboard::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 28px;
+            padding: 1px;
+            background: linear-gradient(135deg, rgba(212,175,55,0.4), transparent 50%);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+        }
+
+        .dash-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 24px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .dash-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-dim);
+        }
+
+        .dash-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(0,255,136,0.08);
+            border: 1px solid rgba(0,255,136,0.2);
+            padding: 6px 14px;
+            border-radius: 100px;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--green);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .dash-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 24px;
+        }
+
+        .chart-panel {
+            position: relative;
+            background: var(--bg);
+            border-radius: 16px;
+            padding: 20px;
+            min-height: 280px;
+            overflow: hidden;
+        }
+
+        .chart-panel-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 16px;
+        }
+
+        .chart-asset {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 13px;
+            color: var(--text);
+        }
+
+        .chart-asset-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--gold);
+            border-radius: 50%;
+        }
+
+        .chart-price {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--green);
+        }
+
+        .chart-svg {
+            width: 100%;
+            height: 200px;
+        }
+
+        .chart-line {
+            fill: none;
+            stroke: url(#chartGradient);
+            stroke-width: 2;
+            stroke-linejoin: round;
+            stroke-linecap: round;
+            filter: drop-shadow(0 0 8px rgba(212,175,55,0.5));
+        }
+
+        .chart-fill {
+            fill: url(#fillGradient);
+        }
+
+        .stats-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .stat-row {
+            background: var(--bg);
+            border-radius: 14px;
+            padding: 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .stat-row-label {
+            font-size: 12px;
+            color: var(--text-dim);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 500;
+        }
+
+        .stat-row-value {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        .stat-row-value.green { color: var(--green); }
+        .stat-row-value.gold { color: var(--gold-light); }
+
+        .trades-feed {
+            margin-top: 24px;
+            background: var(--bg);
+            border-radius: 16px;
+            padding: 20px;
+        }
+
+        .trades-feed-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--text-dim);
+            font-weight: 600;
+        }
+
+        .trade-row {
+            display: grid;
+            grid-template-columns: 80px 1fr 100px 80px 100px;
+            gap: 16px;
+            padding: 12px 0;
+            border-top: 1px solid var(--border);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 13px;
+            align-items: center;
+            opacity: 0;
+            animation: tradeIn 0.5s forwards;
+        }
+
+        @keyframes tradeIn {
+            from { opacity: 0; transform: translateX(-10px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .trade-type {
+            font-weight: 700;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .trade-type.buy { color: var(--green); }
+        .trade-type.sell { color: var(--red); }
+
+        .trade-pair { color: var(--text); font-weight: 600; }
+        .trade-amount { color: var(--text-dim); text-align: right; }
+        .trade-time { color: var(--text-mute); text-align: right; }
+        .trade-profit { color: var(--green); text-align: right; font-weight: 600; }
+
+        /* ===== SECTION BASE ===== */
+        .section {
+            padding: 80px 24px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .eyebrow {
+            display: inline-block;
+            font-size: 11px;
+            letter-spacing: 4px;
+            color: var(--gold);
+            text-transform: uppercase;
+            font-weight: 700;
+            margin-bottom: 16px;
+            padding: 6px 14px;
+            background: rgba(212,175,55,0.08);
+            border: 1px solid rgba(212,175,55,0.15);
+            border-radius: 100px;
+        }
+
+        .center { text-align: center; }
+
+        .title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(32px, 5vw, 52px);
+            font-weight: 700;
+            margin-bottom: 20px;
+            letter-spacing: -1.5px;
+            line-height: 1.05;
+        }
+
+        .subtitle {
+            font-size: 18px;
+            color: var(--text-dim);
+            max-width: 600px;
+            margin: 0 auto 56px;
+            font-weight: 400;
+            line-height: 1.6;
+        }
+
+        /* ===== REVEAL ANIMATIONS ===== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1), transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+        .reveal-d1 { transition-delay: 0.1s; }
+        .reveal-d2 { transition-delay: 0.2s; }
+        .reveal-d3 { transition-delay: 0.3s; }
+        .reveal-d4 { transition-delay: 0.4s; }
+
+        /* ===== HOW IT WORKS ===== */
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            max-width: 980px;
+            margin: 0 auto;
+        }
+
+        .step {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 36px 28px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .step::before {
+            content: '';
+            position: absolute;
+            inset: -1px;
+            background: linear-gradient(135deg, transparent, rgba(212,175,55,0.3), transparent);
+            border-radius: 24px;
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+
+        .step:hover {
+            transform: translateY(-8px);
+            border-color: rgba(212,175,55,0.3);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.4), 0 0 60px rgba(212,175,55,0.1);
+        }
+
+        .step:hover::before { opacity: 1; }
+
+        .step-num {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 72px;
+            font-weight: 700;
+            line-height: 1;
+            background: linear-gradient(135deg, var(--gold), rgba(212,175,55,0.2));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 20px;
+            opacity: 0.9;
+        }
+
+        .step h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .step p {
+            font-size: 15px;
+            color: var(--text-dim);
+            line-height: 1.7;
+            font-weight: 300;
+        }
+
+        /* ===== EXCHANGE LOGOS MARQUEE ===== */
+        .marquee-section {
+            padding: 50px 0;
+            overflow: hidden;
+            position: relative;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            background: var(--bg-elev);
+        }
+
+        .marquee-label {
+            text-align: center;
+            font-size: 13px;
+            letter-spacing: 3px;
+            color: var(--gold);
+            text-transform: uppercase;
+            font-weight: 700;
+            margin-bottom: 28px;
+        }
+
+        .marquee-track {
+            display: flex;
+            gap: 48px;
+            animation: marquee 30s linear infinite;
+            white-space: nowrap;
+        }
+
+        @keyframes marquee {
+            from { transform: translateX(0); }
+            to { transform: translateX(-50%); }
+        }
+
+        .marquee-item {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 22px;
+            font-weight: 600;
+            color: var(--text-dim);
+            transition: color 0.3s;
+            flex-shrink: 0;
+        }
+
+        .marquee-item:hover {
+            color: var(--gold-light);
+        }
+
+        /* ===== OFFER CARDS ===== */
+        .offers {
+            display: flex;
+            flex-direction: column;
+            gap: 32px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .offer {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 48px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .offer:hover {
+            transform: translateY(-4px);
+            border-color: rgba(212,175,55,0.25);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.4);
+        }
+
+        .offer::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 10%; right: 10%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+        }
+
+        .offer-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(212,175,55,0.1);
+            border: 1px solid rgba(212,175,55,0.25);
+            padding: 8px 16px;
+            border-radius: 100px;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--gold);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 24px;
+        }
+
+        .offer h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            letter-spacing: -0.5px;
+        }
+
+        .offer h4 {
+            font-size: 16px;
+            color: var(--gold);
+            font-weight: 500;
+            margin-bottom: 20px;
+        }
+
+        .offer p {
+            color: var(--text-dim);
+            font-size: 15px;
+            line-height: 1.7;
+            margin-bottom: 24px;
+            font-weight: 400;
+        }
+
+        .features {
+            list-style: none;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px 32px;
+            margin-bottom: 28px;
+        }
+
+        .features li {
+            font-size: 14px;
+            color: var(--text-dim);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 400;
+        }
+
+        .check-icon {
+            width: 22px; height: 22px;
+            background: rgba(0,255,136,0.1);
+            border: 1px solid rgba(0,255,136,0.25);
+            border-radius: 7px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            color: var(--green);
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .value-pill {
+            display: inline-block;
+            background: linear-gradient(135deg, rgba(212,175,55,0.15), rgba(212,175,55,0.05));
+            border: 1px solid rgba(212,175,55,0.2);
+            padding: 12px 22px;
+            border-radius: 12px;
+            font-size: 13px;
+            color: var(--gold-light);
+            font-weight: 600;
+        }
+
+        /* ===== TESTIMONIALS ===== */
+        .testi-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            max-width: 880px;
+            margin: 0 auto;
+        }
+
+        .testi {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 32px;
+            position: relative;
+            transition: all 0.4s;
+        }
+
+        .testi:hover {
+            transform: translateY(-6px);
+            border-color: rgba(0,255,136,0.2);
+            box-shadow: 0 20px 40px rgba(0,255,136,0.1);
+        }
+
+        .testi-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 24px;
+        }
+
+        .testi-profit {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 40px;
+            font-weight: 700;
+            color: var(--green);
+            line-height: 1;
+            text-shadow: 0 0 24px rgba(0,255,136,0.3);
+        }
+
+        .testi-period {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            color: var(--text-mute);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 6px;
+        }
+
+        .testi-stars {
+            color: var(--gold);
+            font-size: 14px;
+            letter-spacing: 3px;
+        }
+
+        .testi p {
+            font-size: 15px;
+            color: var(--text-dim);
+            line-height: 1.7;
+            margin-bottom: 18px;
+            font-weight: 300;
+        }
+
+        .testi-user {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .testi-avatar {
+            width: 38px; height: 38px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #000;
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        .testi-name {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .testi-loc {
+            font-size: 11px;
+            color: var(--text-mute);
+            margin-top: 2px;
+        }
+
+        /* ===== PRICING ===== */
+        .prices {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            max-width: 960px;
+            margin: 0 auto;
+        }
+
+        .price {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 36px 28px;
+            text-align: center;
+            position: relative;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .price:hover {
+            transform: translateY(-6px);
+            border-color: rgba(212,175,55,0.3);
+        }
+
+        .price.featured {
+            background: linear-gradient(180deg, rgba(245,200,66,0.10), var(--bg-card) 60%);
+            border-color: rgba(245,200,66,0.4);
+            transform: scale(1.05);
+            box-shadow:
+                0 20px 60px rgba(245,200,66,0.18),
+                0 0 0 1px rgba(245,200,66,0.25),
+                inset 0 1px 0 rgba(255,255,255,0.08);
+        }
+
+        .price.featured:hover {
+            transform: scale(1.05) translateY(-6px);
+        }
+
+        .price-best {
+            position: absolute;
+            top: -16px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(135deg, var(--gold), var(--gold-light));
+            color: #000;
+            font-size: 10px;
+            font-weight: 800;
+            padding: 8px 20px;
+            border-radius: 100px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            white-space: nowrap;
+            box-shadow: 0 8px 24px rgba(212,175,55,0.4);
+        }
+
+        .price-day {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--text-dim);
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            margin-bottom: 28px;
+        }
+
+        .price-list {
+            list-style: none;
+            text-align: left;
+            margin-bottom: 32px;
+        }
+
+        .price-list li {
+            font-size: 13px;
+            color: var(--text-dim);
+            padding: 10px 0;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .price-list li::before {
+            content: '\2713';
+            color: var(--gold);
+            font-weight: 700;
+            font-size: 13px;
+        }
+
+        .price-amount {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 56px;
+            font-weight: 700;
+            line-height: 1;
+            background: linear-gradient(135deg, #fff, var(--gold-light));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 6px;
+            letter-spacing: -2px;
+        }
+
+        .price-sub {
+            font-size: 12px;
+            color: var(--text-mute);
+            margin-bottom: 24px;
+            letter-spacing: 1px;
+        }
+
+        .price-state {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 8px 18px;
+            border-radius: 8px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .price-state.live {
+            background: rgba(0,255,136,0.08);
+            color: var(--green);
+            border: 1px solid rgba(0,255,136,0.2);
+        }
+
+        .price-state.soon {
+            background: rgba(255,255,255,0.04);
+            color: var(--text-mute);
+            border: 1px solid var(--border);
+        }
+
+        .countdown {
+            display: flex;
+            justify-content: center;
+            gap: 6px;
+            margin-top: 18px;
+        }
+
+        .cd {
+            background: rgba(212,175,55,0.08);
+            border: 1px solid rgba(212,175,55,0.15);
+            border-radius: 10px;
+            padding: 8px 10px;
+            min-width: 44px;
+        }
+
+        .cd-num {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--gold-light);
+            line-height: 1;
+        }
+
+        .cd-lbl {
+            font-size: 8px;
+            color: var(--text-mute);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 4px;
+        }
+
+        /* ===== UPGRADE ===== */
+        .upgrade {
+            max-width: 760px;
+            margin: 0 auto;
+            background:
+                linear-gradient(135deg, rgba(245,200,66,0.12), var(--bg-card)),
+                radial-gradient(ellipse at top right, rgba(245,200,66,0.15), transparent 60%);
+            border: 1px solid rgba(245,200,66,0.25);
+            border-radius: 24px;
+            padding: 56px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .upgrade::before {
+            content: '';
+            position: absolute;
+            top: -200px; right: -200px;
+            width: 400px; height: 400px;
+            background: radial-gradient(circle, rgba(212,175,55,0.15), transparent 60%);
+        }
+
+        .upgrade h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 24px;
+            letter-spacing: -1px;
+            line-height: 1.1;
+        }
+
+        .upgrade p {
+            color: var(--text-dim);
+            font-size: 16px;
+            line-height: 1.8;
+            margin-bottom: 20px;
+            font-weight: 300;
+        }
+
+        .upgrade-quote {
+            display: inline-block;
+            margin-top: 16px;
+            padding: 16px 28px;
+            background: rgba(212,175,55,0.08);
+            border-left: 3px solid var(--gold);
+            border-radius: 12px;
+            color: var(--gold-light);
+            font-size: 16px;
+            font-weight: 500;
+            font-style: italic;
+        }
+
+        /* ===== FAQ ===== */
+        .faq {
+            max-width: 780px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            border-bottom: 1px solid var(--border);
+            transition: border-color 0.3s;
+        }
+
+        .faq-item.active {
+            border-color: rgba(212,175,55,0.2);
+        }
+
+        .faq-q {
+            width: 100%;
+            background: none;
+            border: none;
+            color: var(--text);
+            font-size: 17px;
+            font-weight: 500;
+            padding: 32px 0;
+            text-align: left;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-family: 'Inter', sans-serif;
+            transition: color 0.3s;
+        }
+
+        .faq-q:hover { color: var(--gold-light); }
+
+        .faq-icon {
+            width: 32px; height: 32px;
+            border: 1px solid var(--border-light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            color: var(--gold);
+            transition: all 0.4s;
+            flex-shrink: 0;
+            margin-left: 20px;
+        }
+
+        .faq-item.active .faq-icon {
+            transform: rotate(45deg);
+            background: rgba(212,175,55,0.1);
+            border-color: rgba(212,175,55,0.3);
+        }
+
+        .faq-a {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s cubic-bezier(0.16, 1, 0.3, 1), padding 0.3s;
+        }
+
+        .faq-a.open {
+            max-height: 400px;
+            padding-bottom: 32px;
+        }
+
+        .faq-a p {
+            color: var(--text-dim);
+            font-size: 15px;
+            line-height: 1.8;
+            font-weight: 300;
+        }
+
+        /* ===== FINAL CTA SECTION ===== */
+        .final-cta {
+            position: relative;
+            text-align: center;
+            padding: 140px 24px;
+        }
+
+        .final-cta::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse 80% 60% at 50% 50%, rgba(212,175,55,0.12), transparent 70%);
+            pointer-events: none;
+        }
+
+        .final-cta-inner { position: relative; z-index: 2; }
+
+        .final-prices {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin: 40px 0;
+            flex-wrap: wrap;
+        }
+
+        .final-price-item {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .final-price-day {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            color: var(--text-mute);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .final-price-amt {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--gold-light);
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            border-top: 1px solid var(--border);
+            padding: 56px 24px 40px;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .footer-brand {
+            margin-bottom: 28px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .footer-links {
+            margin-bottom: 24px;
+        }
+
+        .footer-links a {
+            color: var(--text-mute);
+            text-decoration: none;
+            font-size: 13px;
+            margin: 0 16px;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover { color: var(--gold); }
+
+        .footer-fine {
+            font-size: 12px;
+            color: var(--text-mute);
+            line-height: 1.7;
+            max-width: 700px;
+            margin: 0 auto 16px;
+            font-weight: 300;
+        }
+
+        .footer-copy {
+            font-size: 12px;
+            color: var(--text-mute);
+            margin-top: 24px;
+            font-weight: 500;
+        }
+
+        /* ===== ANY AMOUNT ===== */
+        .any-amount {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: linear-gradient(135deg, var(--bg-card), var(--bg-elev));
+            border: 1px solid var(--border-light);
+            border-radius: 24px;
+            padding: 56px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 56px;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .any-amount::before {
+            content: '';
+            position: absolute;
+            top: -100px; right: -100px;
+            width: 400px; height: 400px;
+            background: radial-gradient(circle, rgba(245,200,66,0.15), transparent 60%);
+            pointer-events: none;
+        }
+
+        .any-amount-left, .any-amount-right { position: relative; z-index: 2; }
+
+        .any-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 44px;
+            font-weight: 700;
+            line-height: 1.05;
+            margin-bottom: 20px;
+            letter-spacing: -1.5px;
+            color: var(--text);
+        }
+
+        .gold-glow-text {
+            background: linear-gradient(135deg, var(--gold-light), var(--gold));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 40px rgba(245,200,66,0.3);
+            font-weight: 800;
+        }
+
+        .any-desc {
+            font-size: 16px;
+            color: var(--text-dim);
+            line-height: 1.7;
+            font-weight: 400;
+        }
+
+        .amount-slider {
+            position: relative;
+            padding: 16px 0 60px;
+        }
+
+        .amount-marks {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        .amount-mark {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            color: var(--text-dim);
+            font-weight: 600;
+        }
+
+        .amount-dot {
+            width: 10px;
+            height: 10px;
+            background: var(--gold);
+            border-radius: 50%;
+            box-shadow: 0 0 12px var(--gold-glow);
+        }
+
+        .featured-dot {
+            width: 14px;
+            height: 14px;
+            background: var(--gold-light);
+            box-shadow: 0 0 20px var(--gold-light), 0 0 40px var(--gold-glow);
+            animation: pulse-glow 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 20px var(--gold-light), 0 0 40px var(--gold-glow); }
+            50% { box-shadow: 0 0 30px var(--gold-light), 0 0 60px var(--gold); }
+        }
+
+        .featured-text {
+            color: var(--gold-light) !important;
+            font-weight: 700 !important;
+            font-size: 13px !important;
+        }
+
+        .amount-track {
+            height: 4px;
+            background: rgba(245,200,66,0.15);
+            border-radius: 2px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .amount-fill {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, var(--gold-dark), var(--gold), var(--gold-light));
+            border-radius: 2px;
+            animation: fill-slide 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes fill-slide {
+            0% { transform: translateX(-90%); }
+            100% { transform: translateX(0); }
+        }
+
+        .amount-tag {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(9,167,106,0.1);
+            border: 1px solid rgba(9,167,106,0.25);
+            padding: 8px 16px;
+            border-radius: 100px;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--green-bright);
+            white-space: nowrap;
+        }
+
+        .amount-tag-icon {
+            width: 16px; height: 16px;
+            background: var(--green);
+            color: #000;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            font-weight: 800;
+            flex-shrink: 0;
+        }
+
+        /* ===== TRUST STRIP ===== */
+        .trust-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .trust-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 24px 20px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .trust-card:hover {
+            border-color: rgba(245,200,66,0.3);
+            transform: translateY(-4px);
+            background: var(--bg-card-hover);
+        }
+
+        .trust-icon {
+            font-size: 28px;
+            margin-bottom: 12px;
+        }
+
+        .trust-num {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--gold-light);
+            margin-bottom: 4px;
+        }
+
+        .trust-lbl {
+            font-size: 12px;
+            color: var(--text-dim);
+            line-height: 1.4;
+        }
+
+        /* ===== ANIMATIONS ===== */
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeScale {
+            from { opacity: 0; transform: scale(0.94); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .hero { padding: 60px 20px 40px; }
+            .hero h1 { letter-spacing: -1px; }
+            .section { padding: 80px 20px; }
+            .nav-cta span { display: none; }
+            .dash-grid { grid-template-columns: 1fr; }
+            .steps { grid-template-columns: 1fr; max-width: 400px; }
+            .prices { grid-template-columns: 1fr; max-width: 360px; }
+            .price.featured { transform: none; }
+            .price.featured:hover { transform: translateY(-6px); }
+            .testi-grid { grid-template-columns: 1fr; }
+            .offer { padding: 36px 28px; }
+            .features { grid-template-columns: 1fr; }
+            .upgrade { padding: 40px 28px; }
+            .upgrade h3 { font-size: 26px; }
+            .trade-row { grid-template-columns: 60px 1fr 80px; font-size: 11px; gap: 8px; }
+            .trade-time, .trade-amount { display: none; }
+            .trust-grid { grid-template-columns: repeat(2, 1fr); }
+            .banner-content { grid-template-columns: 1fr; gap: 24px; padding: 32px 24px; text-align: center; }
+            .banner-left { text-align: center; }
+            .banner-bull-logo { margin-left: auto; margin-right: auto; height: 36px; }
+            .banner-tagline { font-size: 30px; }
+            .banner-pills { justify-content: center; }
+            .any-amount { grid-template-columns: 1fr; gap: 32px; padding: 36px 28px; }
+            .any-title { font-size: 32px; }
+            .amount-marks { flex-wrap: nowrap; }
+            .amount-mark { font-size: 10px; }
+            .final-prices { gap: 24px; }
+            .cta { padding: 16px 28px; font-size: 13px; }
+            .hakan-img { width: 110px; height: 110px; }
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg); }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, var(--gold), var(--gold-dark));
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Background Layers -->
+    <div class="spotlight" id="spotlight"></div>
+    <div class="grid-bg"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+
+    <!-- Top Bar -->
+    <div class="topbar">Start with $1 or $1M · Hakan's AI Trading System · Powered by OneBullEx</div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="wrap header-row">
+            <div class="brand">
+                <div class="brand-logo">B</div>
+                <div class="brand-name">OneBullEx <span class="sep">×</span> Hakan Sedefci</div>
+            </div>
+            <div class="nav-group">
+                <a href="https://wa.me/971521791048?text=Hi%20Hakan%2C%20I%20want%20to%20join%20the%20OneBullEx%20AI%20Bot%20waitlist." class="nav-cta" target="_blank">
+                    <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.492a.75.75 0 00.917.918l4.462-1.494A11.943 11.943 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-2.24 0-4.326-.73-6.012-1.966l-.42-.318-3.07 1.027 1.026-3.074-.332-.432A9.96 9.96 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+                    <span>WhatsApp</span>
+                </a>
+                <a href="https://t.me/OneBullExOfficial" class="nav-cta tg" target="_blank">
+                    <svg viewBox="0 0 24 24"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.446 1.394c-.14.18-.357.295-.6.295-.002 0-.003 0-.005 0l.213-3.054 5.56-5.022c.24-.213-.054-.334-.373-.121l-6.869 4.326-2.96-.924c-.64-.203-.658-.643.135-.953l11.566-4.458c.538-.196 1.006.128.832.94z"/></svg>
+                    <span>Telegram</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="wrap">
+
+            <div class="live-pill">
+                <span class="pulse"></span>
+                Live Trading on OneBullEx · 24/7
+            </div>
+
+            <h1>
+                <span class="gradient-text">Hakan's AI Trades</span>
+                <span class="accent">Crypto For You.</span>
+            </h1>
+
+            <p class="hero-sub">My AI trading system runs on the <strong style="color:var(--gold-light); font-weight:500;">OneBullEx</strong> exchange — analyzing 100+ cryptos across spot &amp; futures 24/7. <strong style="color:#fff;">Start with $1 or $1,000,000</strong> — the AI scales with your balance.</p>
+
+            <div class="hakan-block">
+                <img src="hakan.jpg" alt="Hakan Sedefci" class="hakan-img">
+                <p class="hakan-name">Hakan Sedefci</p>
+            </div>
+
+            <!-- OneBullEx Banner (under Hakan) -->
+            <div class="hero-banner">
+                <div class="banner-content">
+                    <div class="banner-left">
+                        <img src="brand-icon.png" alt="OneBullEx" class="banner-bull-logo">
+                        <h2 class="banner-tagline">
+                            <span class="banner-line">From Dubai</span>
+                            <span class="banner-line gold-glow-text">To The World</span>
+                        </h2>
+                        <p class="banner-sub">The exchange Hakan's AI runs on. Bank-grade security. 100+ cryptos. Spot &amp; futures.</p>
+                        <div class="banner-pills">
+                            <span class="banner-pill">🔒 Bank-Grade Security</span>
+                            <span class="banner-pill">📈 100+ Cryptos</span>
+                            <span class="banner-pill">⚡ Spot &amp; Futures</span>
+                        </div>
+                    </div>
+                    <div class="banner-right">
+                        <img src="obx-app-banner.webp" alt="OneBullEx Trading App" class="banner-app">
+                    </div>
+                </div>
+            </div>
+
+            <div class="cta-row">
+                <a href="https://wa.me/971521791048?text=Hi%20Hakan%2C%20I%20want%20to%20join%20the%20OneBullEx%20AI%20Bot%20waitlist." class="cta cta-primary" target="_blank">
+                    <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.492a.75.75 0 00.917.918l4.462-1.494A11.943 11.943 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-2.24 0-4.326-.73-6.012-1.966l-.42-.318-3.07 1.027 1.026-3.074-.332-.432A9.96 9.96 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+                    Join WhatsApp
+                </a>
+                <a href="https://t.me/OneBullExOfficial" class="cta cta-telegram" target="_blank">
+                    <svg viewBox="0 0 24 24"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.446 1.394c-.14.18-.357.295-.6.295-.002 0-.003 0-.005 0l.213-3.054 5.56-5.022c.24-.213-.054-.334-.373-.121l-6.869 4.326-2.96-.924c-.64-.203-.658-.643.135-.953l11.566-4.458c.538-.196 1.006.128.832.94z"/></svg>
+                    Join Telegram
+                </a>
+            </div>
+
+            <p class="hero-note">⚡ Price increases $100 every day · Only 3 days to join</p>
+        </div>
+    </section>
+
+    <!-- Live Ticker -->
+    <div class="ticker-section">
+        <div class="ticker" id="ticker">
+            <div class="ticker-item"><span class="ticker-symbol">BTC/USDT</span> <span class="ticker-up">+2.47%</span> <span>$67,420.50</span></div>
+            <div class="ticker-item"><span class="ticker-symbol">ETH/USDT</span> <span class="ticker-up">+3.12%</span> <span>$3,452.20</span></div>
+            <div class="ticker-item"><span class="ticker-symbol">SOL/USDT</span> <span class="ticker-up">+5.89%</span> <span>$178.30</span></div>
+            <div class="ticker-item"><span class="ticker-symbol">BNB/USDT</span> <span class="ticker-down">-0.45%</span> <span>$612.40</span></div>
+            <div class="ticker-item"><span class="ticker-symbol">XRP/USDT</span> <span class="ticker-up">+1.88%</span> <span>$0.5820</span></div>
+            <div class="ticker-item"><span class="ticker-symbol">AVAX/USDT</span> <span class="ticker-up">+4.21%</span> <span>$42.15</span></div>
+            <div class="ticker-item"><span class="ticker-symbol">LINK/USDT</span> <span class="ticker-up">+2.66%</span> <span>$18.74</span></div>
+            <div class="ticker-item"><span class="ticker-symbol">DOT/USDT</span> <span class="ticker-down">-1.20%</span> <span>$7.45</span></div>
+            <!-- Duplicate for seamless loop -->
+            <div class="ticker-item"><span class="ticker-symbol">BTC/USDT</span> <span class="ticker-up">+2.47%</span> <span>$67,420.50</span></div>
+            <div class="ticker-item"><span class="ticker-symbol">ETH/USDT</span> <span class="ticker-up">+3.12%</span> <span>$3,452.20</span></div>
+            <div class="ticker-item"><span class="ticker-symbol">SOL/USDT</span> <span class="ticker-up">+5.89%</span> <span>$178.30</span></div>
+            <div class="ticker-item"><span class="ticker-symbol">BNB/USDT</span> <span class="ticker-down">-0.45%</span> <span>$612.40</span></div>
+            <div class="ticker-item"><span class="ticker-symbol">XRP/USDT</span> <span class="ticker-up">+1.88%</span> <span>$0.5820</span></div>
+            <div class="ticker-item"><span class="ticker-symbol">AVAX/USDT</span> <span class="ticker-up">+4.21%</span> <span>$42.15</span></div>
+            <div class="ticker-item"><span class="ticker-symbol">LINK/USDT</span> <span class="ticker-up">+2.66%</span> <span>$18.74</span></div>
+            <div class="ticker-item"><span class="ticker-symbol">DOT/USDT</span> <span class="ticker-down">-1.20%</span> <span>$7.45</span></div>
+        </div>
+    </div>
+
+    <!-- DASHBOARD MOCKUP -->
+    <section class="dashboard-section">
+        <div class="reveal">
+            <div class="center" style="margin-bottom: 48px;">
+                <div class="eyebrow">Live OneBullEx Performance</div>
+                <h2 class="title gradient-text">Your Portfolio. On Autopilot.</h2>
+                <p class="subtitle" style="margin-bottom: 0;">A live look at the AI trading on the OneBullEx exchange — every second of every day.</p>
+            </div>
+        </div>
+
+        <div class="dashboard reveal">
+            <div class="dash-header">
+                <div class="dash-title">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+                    OneBullEx Exchange · Hakan's AI System
+                </div>
+                <div class="dash-status">
+                    <span class="pulse"></span> Trading Live
+                </div>
+            </div>
+
+            <div class="dash-grid">
+                <div class="chart-panel">
+                    <div class="chart-panel-label">
+                        <div class="chart-asset">
+                            <span class="chart-asset-dot"></span> Portfolio Value
+                        </div>
+                        <div class="chart-price" id="liveValue">$12,847.32</div>
+                    </div>
+                    <svg class="chart-svg" viewBox="0 0 400 200" preserveAspectRatio="none">
+                        <defs>
+                            <linearGradient id="chartGradient" x1="0" y1="0" x2="1" y2="0">
+                                <stop offset="0%" stop-color="#D4AF37"/>
+                                <stop offset="100%" stop-color="#00FF88"/>
+                            </linearGradient>
+                            <linearGradient id="fillGradient" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#D4AF37" stop-opacity="0.3"/>
+                                <stop offset="100%" stop-color="#D4AF37" stop-opacity="0"/>
+                            </linearGradient>
+                        </defs>
+                        <path class="chart-fill" id="chartFill" d=""/>
+                        <path class="chart-line" id="chartLine" d=""/>
+                    </svg>
+                </div>
+
+                <div class="stats-panel">
+                    <div class="stat-row">
+                        <div class="stat-row-label">Total Profit</div>
+                        <div class="stat-row-value green">+$2,847</div>
+                    </div>
+                    <div class="stat-row">
+                        <div class="stat-row-label">Win Rate</div>
+                        <div class="stat-row-value gold">87.4%</div>
+                    </div>
+                    <div class="stat-row">
+                        <div class="stat-row-label">Trades / 24h</div>
+                        <div class="stat-row-value gold">142</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="trades-feed">
+                <div class="trades-feed-header">
+                    <span>Recent Bot Trades</span>
+                    <span style="display:inline-flex;align-items:center;gap:8px;"><span class="pulse"></span> Live</span>
+                </div>
+                <div id="tradesList"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ANY AMOUNT SECTION -->
+    <section class="section" style="padding: 60px 24px;">
+        <div class="wrap">
+            <div class="any-amount reveal">
+                <div class="any-amount-left">
+                    <div class="eyebrow">No Minimum · No Maximum</div>
+                    <h2 class="any-title">From <span class="gold-glow-text">$1</span> to <span class="gold-glow-text">$1,000,000</span></h2>
+                    <p class="any-desc">The AI scales with your balance. Whether you're testing with a dollar or moving serious capital, the same system, the same edge, the same execution.</p>
+                </div>
+                <div class="any-amount-right">
+                    <div class="amount-slider">
+                        <div class="amount-marks">
+                            <div class="amount-mark"><span class="amount-dot"></span><span>$1</span></div>
+                            <div class="amount-mark"><span class="amount-dot"></span><span>$100</span></div>
+                            <div class="amount-mark"><span class="amount-dot"></span><span>$1K</span></div>
+                            <div class="amount-mark"><span class="amount-dot"></span><span>$10K</span></div>
+                            <div class="amount-mark"><span class="amount-dot"></span><span>$100K</span></div>
+                            <div class="amount-mark"><span class="amount-dot featured-dot"></span><span class="featured-text">$1M+</span></div>
+                        </div>
+                        <div class="amount-track">
+                            <div class="amount-fill"></div>
+                        </div>
+                        <div class="amount-tag">
+                            <span class="amount-tag-icon">✓</span>
+                            Same AI · Same Edge · Same Execution
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TRUST STRIP -->
+    <section class="section" style="padding: 40px 24px;">
+        <div class="wrap">
+            <div class="trust-grid">
+                <div class="trust-card reveal">
+                    <div class="trust-icon">🔒</div>
+                    <div class="trust-num">Bank-Grade</div>
+                    <div class="trust-lbl">Encryption · Cold Wallet · 2FA</div>
+                </div>
+                <div class="trust-card reveal reveal-d1">
+                    <div class="trust-icon">📈</div>
+                    <div class="trust-num">100+</div>
+                    <div class="trust-lbl">Cryptocurrencies Supported</div>
+                </div>
+                <div class="trust-card reveal reveal-d2">
+                    <div class="trust-icon">⚡</div>
+                    <div class="trust-num">24/7</div>
+                    <div class="trust-lbl">AI Auto Trading · Spot &amp; Futures</div>
+                </div>
+                <div class="trust-card reveal reveal-d3">
+                    <div class="trust-icon">🤖</div>
+                    <div class="trust-num">0.3s</div>
+                    <div class="trust-lbl">Execution Latency</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="section" id="how">
+        <div class="wrap">
+            <div class="center">
+                <div class="eyebrow reveal">3 Simple Steps</div>
+                <h2 class="title reveal reveal-d1 gradient-text">From Zero to Earning<br>in 15 Minutes.</h2>
+                <p class="subtitle reveal reveal-d2">No coding. No chart reading. No experience needed.</p>
+            </div>
+
+            <div class="steps">
+                <div class="step reveal">
+                    <div class="step-num">01</div>
+                    <h3>Open OneBullEx</h3>
+                    <p>Create your OneBullEx account in under a minute — bank-grade encryption, cold wallet storage, and 2FA built in. Your funds stay yours, always.</p>
+                </div>
+                <div class="step reveal reveal-d1">
+                    <div class="step-num">02</div>
+                    <h3>Activate AI</h3>
+                    <p>Connect Hakan's AI trading system to your OneBullEx account. Pick your risk level. The AI starts scanning 100+ crypto pairs immediately.</p>
+                </div>
+                <div class="step reveal reveal-d2">
+                    <div class="step-num">03</div>
+                    <h3>Earn 24/7</h3>
+                    <p>The AI trades spot &amp; futures on OneBullEx while you live your life. Profit lands directly in your account. Withdraw whenever you want.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ONEBULLEX FEATURES MARQUEE -->
+    <div class="marquee-section">
+        <p class="marquee-label">Built on the OneBullEx Exchange</p>
+        <div class="marquee-track">
+            <span class="marquee-item">Bank-Grade Security</span>
+            <span class="marquee-item">·</span>
+            <span class="marquee-item">100+ Cryptocurrencies</span>
+            <span class="marquee-item">·</span>
+            <span class="marquee-item">Spot Trading</span>
+            <span class="marquee-item">·</span>
+            <span class="marquee-item">Perpetual Futures</span>
+            <span class="marquee-item">·</span>
+            <span class="marquee-item">Cold Wallet Storage</span>
+            <span class="marquee-item">·</span>
+            <span class="marquee-item">2FA Protected</span>
+            <span class="marquee-item">·</span>
+            <span class="marquee-item">Bank-Grade Security</span>
+            <span class="marquee-item">·</span>
+            <span class="marquee-item">100+ Cryptocurrencies</span>
+            <span class="marquee-item">·</span>
+            <span class="marquee-item">Spot Trading</span>
+            <span class="marquee-item">·</span>
+            <span class="marquee-item">Perpetual Futures</span>
+            <span class="marquee-item">·</span>
+            <span class="marquee-item">Cold Wallet Storage</span>
+            <span class="marquee-item">·</span>
+            <span class="marquee-item">2FA Protected</span>
+        </div>
+    </div>
+
+    <!-- WHAT'S INCLUDED -->
+    <section class="section">
+        <div class="wrap">
+            <div class="center">
+                <div class="eyebrow reveal">What's Inside</div>
+                <h2 class="title reveal reveal-d1 gradient-text">Everything You Need.<br>Nothing You Don't.</h2>
+                <p class="subtitle reveal reveal-d2">One package. Full access. The AI does the trading. Hakan handles the rest.</p>
+            </div>
+
+            <div class="offers">
+                <div class="offer reveal">
+                    <div class="offer-tag">Core System</div>
+                    <h3>Hakan's AI Trading System</h3>
+                    <h4>Runs Live on the OneBullEx Exchange</h4>
+                    <p>The heart of the operation. Hakan's proprietary AI analyzes hundreds of market signals every second on the OneBullEx exchange — executing trades in milliseconds, managing risk per position, working both spot and perpetual futures markets.</p>
+                    <ul class="features">
+                        <li><span class="check-icon">✓</span> Fully automated AI trading</li>
+                        <li><span class="check-icon">✓</span> Built on OneBullEx infrastructure</li>
+                        <li><span class="check-icon">✓</span> Smart per-trade risk control</li>
+                        <li><span class="check-icon">✓</span> 100+ cryptos · Spot &amp; Futures</li>
+                        <li><span class="check-icon">✓</span> Real-time AI pattern detection</li>
+                        <li><span class="check-icon">✓</span> Bank-grade security &amp; cold storage</li>
+                    </ul>
+                    <div class="value-pill">Normally $444/year — Lifetime Access Included</div>
+                </div>
+
+                <div class="offer reveal">
+                    <div class="offer-tag">AI Mentor</div>
+                    <h3>AskHakan AI — 24/7 Access</h3>
+                    <h4>Hakan Sedefci. In Your Pocket. Anytime.</h4>
+                    <p>Questions about the AI? Want to understand a trade on OneBullEx? Need help optimizing your settings? AskHakan AI is trained on Hakan's real trading experience — giving you instant expert guidance that would cost $25K+ in private consultations.</p>
+                    <ul class="features">
+                        <li><span class="check-icon">✓</span> Instant answers, 24/7</li>
+                        <li><span class="check-icon">✓</span> OneBullEx setup &amp; AI tuning</li>
+                        <li><span class="check-icon">✓</span> Trade analysis &amp; insights</li>
+                        <li><span class="check-icon">✓</span> Unlimited for a full year</li>
+                    </ul>
+                    <div class="value-pill">$25K+ value — Unlimited for 12 Months</div>
+                </div>
+
+                <div class="offer reveal">
+                    <div class="offer-tag">Exclusive</div>
+                    <h3>4-Day Bot Bootcamp Recordings</h3>
+                    <h4>Real Accounts. Real Profits. On Autopilot.</h4>
+                    <p>Watch OneBullEx users share their live bot results — exactly how the AI generated $10K–$50K in profits. See the settings, see the trades, see the bank statements. Limited to the first 888 members only.</p>
+                    <ul class="features">
+                        <li><span class="check-icon">✓</span> Live screen-shares of real accounts</li>
+                        <li><span class="check-icon">✓</span> Step-by-step bot configuration</li>
+                        <li><span class="check-icon">✓</span> Best settings per market</li>
+                        <li><span class="check-icon">✓</span> Q&amp;A with Hakan &amp; top users</li>
+                    </ul>
+                    <div class="value-pill">Limited to 888 Spots Only</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="section">
+        <div class="wrap">
+            <div class="center">
+                <div class="eyebrow reveal">Real Users · Real Results</div>
+                <h2 class="title reveal reveal-d1 gradient-text">The Bot Does The Talking.</h2>
+                <p class="subtitle reveal reveal-d2">These are real users. The bot traded for them on autopilot. You're next.</p>
+            </div>
+
+            <div class="testi-grid">
+                <div class="testi reveal">
+                    <div class="testi-head">
+                        <div>
+                            <div class="testi-profit">+$4,200</div>
+                            <div class="testi-period">3 months · autopilot</div>
+                        </div>
+                        <div class="testi-stars">★★★★★</div>
+                    </div>
+                    <p>"Connected the bot to Binance and went to sleep. Woke up to $420 in profit. After 3 months, over $4,200 — fully on autopilot. Unreal."</p>
+                    <div class="testi-user">
+                        <div class="testi-avatar">M</div>
+                        <div>
+                            <div class="testi-name">Mehmet K.</div>
+                            <div class="testi-loc">Istanbul, TR</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testi reveal reveal-d1">
+                    <div class="testi-head">
+                        <div>
+                            <div class="testi-profit">+$8,750</div>
+                            <div class="testi-period">5 months · autopilot</div>
+                        </div>
+                        <div class="testi-stars">★★★★★</div>
+                    </div>
+                    <p>"Zero trading knowledge. Set up the bot in 15 minutes with the bootcamp guide. It's been trading for me every single day since. Life-changing."</p>
+                    <div class="testi-user">
+                        <div class="testi-avatar">S</div>
+                        <div>
+                            <div class="testi-name">Sarah L.</div>
+                            <div class="testi-loc">Dubai, UAE</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testi reveal reveal-d2">
+                    <div class="testi-head">
+                        <div>
+                            <div class="testi-profit">+$12,300</div>
+                            <div class="testi-period">4 months · autopilot</div>
+                        </div>
+                        <div class="testi-stars">★★★★★</div>
+                    </div>
+                    <p>"Used to lose money trading manually. The bot removed all my emotions and turned my account profitable. It's faster and smarter than I'll ever be."</p>
+                    <div class="testi-user">
+                        <div class="testi-avatar">A</div>
+                        <div>
+                            <div class="testi-name">Ahmed R.</div>
+                            <div class="testi-loc">London, UK</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testi reveal reveal-d3">
+                    <div class="testi-head">
+                        <div>
+                            <div class="testi-profit">+$2,100</div>
+                            <div class="testi-period">2 months · autopilot</div>
+                        </div>
+                        <div class="testi-stars">★★★★★</div>
+                    </div>
+                    <p>"Started with just $500. The bot made small consistent trades every single day. After 2 months I've more than quadrupled my deposit."</p>
+                    <div class="testi-user">
+                        <div class="testi-avatar">E</div>
+                        <div>
+                            <div class="testi-name">Elena V.</div>
+                            <div class="testi-loc">Madrid, ES</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRICING -->
+    <section class="section">
+        <div class="wrap">
+            <div class="center">
+                <div class="eyebrow reveal">Pricing</div>
+                <h2 class="title reveal reveal-d1 gradient-text">Get In Early.<br>Pay Less. Earn More.</h2>
+                <p class="subtitle reveal reveal-d2">Every day you wait, the price goes up by $100. The earliest movers get the best deal.</p>
+            </div>
+
+            <div class="prices">
+                <div class="price featured reveal">
+                    <div class="price-best">Best Deal</div>
+                    <div class="price-day">Tuesday</div>
+                    <ul class="price-list">
+                        <li>OneBullEx AI Bot (Lifetime)</li>
+                        <li>AskHakan AI ($25K+ value)</li>
+                        <li>4-Day Bootcamp Recordings</li>
+                    </ul>
+                    <div class="price-amount">$195</div>
+                    <div class="price-sub">One Time Payment</div>
+                    <div class="price-state live">Offer Opens In</div>
+                    <div class="countdown">
+                        <div class="cd"><div class="cd-num" id="days">00</div><div class="cd-lbl">Days</div></div>
+                        <div class="cd"><div class="cd-num" id="hours">00</div><div class="cd-lbl">Hrs</div></div>
+                        <div class="cd"><div class="cd-num" id="mins">00</div><div class="cd-lbl">Min</div></div>
+                        <div class="cd"><div class="cd-num" id="secs">00</div><div class="cd-lbl">Sec</div></div>
+                    </div>
+                </div>
+
+                <div class="price reveal reveal-d1">
+                    <div class="price-day">Wednesday</div>
+                    <ul class="price-list">
+                        <li>OneBullEx AI Bot (Lifetime)</li>
+                        <li>AskHakan AI ($25K+ value)</li>
+                        <li>4-Day Bootcamp Recordings</li>
+                    </ul>
+                    <div class="price-amount">$295</div>
+                    <div class="price-sub">One Time Payment</div>
+                    <div class="price-state soon">Upcoming</div>
+                </div>
+
+                <div class="price reveal reveal-d2">
+                    <div class="price-day">Thursday</div>
+                    <ul class="price-list">
+                        <li>OneBullEx AI Bot (Lifetime)</li>
+                        <li>AskHakan AI ($25K+ value)</li>
+                        <li>4-Day Bootcamp Recordings</li>
+                    </ul>
+                    <div class="price-amount">$395</div>
+                    <div class="price-sub">One Time Payment</div>
+                    <div class="price-state soon">Upcoming</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- UPGRADE -->
+    <section class="section">
+        <div class="wrap">
+            <div class="upgrade reveal">
+                <div class="eyebrow">Bonus</div>
+                <h3>Your Investment Counts<br>Toward Hakan's Premium Tier</h3>
+                <p>Whatever you pay becomes a <strong style="color:var(--gold-light)">dollar-for-dollar credit</strong> toward Hakan's Premium ecosystem on OneBullEx — unlocking advanced AI strategies, higher-frequency modes, and VIP signal channels.</p>
+                <p>You're not spending. You're locking in a head start.</p>
+                <div class="upgrade-quote">"While everyone else waits, you're already earning."</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section">
+        <div class="wrap">
+            <div class="center">
+                <div class="eyebrow reveal">FAQ</div>
+                <h2 class="title reveal reveal-d1 gradient-text">Got Questions?<br>We've Got Answers.</h2>
+            </div>
+
+            <div class="faq">
+                <div class="faq-item reveal">
+                    <button class="faq-q">How does Hakan's AI trading system work?<span class="faq-icon">+</span></button>
+                    <div class="faq-a"><p>The AI runs on the OneBullEx exchange and analyzes market data in real-time across 100+ crypto pairs. It identifies high-probability trades using pattern recognition Hakan developed over years of trading, then executes them automatically 24/7 on your account. You stay in full control.</p></div>
+                </div>
+                <div class="faq-item reveal">
+                    <button class="faq-q">Do I need any trading experience?<span class="faq-icon">+</span></button>
+                    <div class="faq-a"><p>None at all. The whole point of the AI is that it trades for you. Open a OneBullEx account, connect the AI, pick your risk level, and activate. The bootcamp recordings walk you through everything in under 15 minutes — even if you've never bought crypto.</p></div>
+                </div>
+                <div class="faq-item reveal">
+                    <button class="faq-q">Is my money safe?<span class="faq-icon">+</span></button>
+                    <div class="faq-a"><p>Yes. OneBullEx prioritizes security with bank-grade encryption, cold wallet storage for the majority of assets, and strict 2FA protocols. The AI has trade-only permissions — it cannot withdraw your funds. You maintain full control and can stop or disconnect anytime.</p></div>
+                </div>
+                <div class="faq-item reveal">
+                    <button class="faq-q">Why OneBullEx and not another exchange?<span class="faq-icon">+</span></button>
+                    <div class="faq-a"><p>Hakan's AI is built and optimized specifically for the OneBullEx infrastructure. OneBullEx offers spot trading plus perpetual futures across 100+ cryptocurrencies including BTC, ETH, SOL, and exclusive new listings — giving the AI the depth and speed it needs to execute properly.</p></div>
+                </div>
+                <div class="faq-item reveal">
+                    <button class="faq-q">How much capital do I need to start?<span class="faq-icon">+</span></button>
+                    <div class="faq-a"><p>There is no minimum and no maximum. You can start with <strong style="color:var(--gold-light)">$1 or $1,000,000</strong> — the AI automatically scales trade sizes based on your balance. Whether you're testing the waters or moving serious capital, you get the same AI, the same edge, and the same execution.</p></div>
+                </div>
+                <div class="faq-item reveal">
+                    <button class="faq-q">How is AskHakan AI different from ChatGPT?<span class="faq-icon">+</span></button>
+                    <div class="faq-a"><p>AskHakan AI is trained specifically on the OneBullEx system, Hakan Sedefci's real trading strategies, and actual configuration data. It's a specialized trading mentor — not generic AI. It knows the platform inside-out and gives you precise, actionable advice.</p></div>
+                </div>
+                <div class="faq-item reveal">
+                    <button class="faq-q">What is Hakan's Premium Tier?<span class="faq-icon">+</span></button>
+                    <div class="faq-a"><p>The full Hakan ecosystem on OneBullEx: advanced AI strategies, higher-frequency trading modes, VIP signal channels, and direct access to Hakan's team. Your Starter Kit payment becomes a dollar-for-dollar credit toward Premium whenever you decide to upgrade.</p></div>
+                </div>
+                <div class="faq-item reveal">
+                    <button class="faq-q">Is there a refund policy?<span class="faq-icon">+</span></button>
+                    <div class="faq-a"><p>Due to immediate access to the AI bot and proprietary tools, all sales are final. We're confident your results will speak for themselves — the bot is built to perform.</p></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section class="final-cta">
+        <div class="final-cta-inner wrap">
+            <div class="eyebrow reveal">⚠️ Limited Window</div>
+            <h2 class="title reveal reveal-d1 gradient-text">The Price Increases<br>Every Day.</h2>
+            <p class="subtitle reveal reveal-d2">After Thursday, you'll either pay significantly more — or lose access entirely. The bot is already trading for those inside.</p>
+
+            <div class="final-prices reveal reveal-d3">
+                <div class="final-price-item">
+                    <span class="final-price-day">Tuesday</span>
+                    <span class="final-price-amt">$195</span>
+                </div>
+                <div class="final-price-item">
+                    <span class="final-price-day">Wednesday</span>
+                    <span class="final-price-amt">$295</span>
+                </div>
+                <div class="final-price-item">
+                    <span class="final-price-day">Thursday</span>
+                    <span class="final-price-amt">$395</span>
+                </div>
+            </div>
+
+            <div class="cta-row reveal reveal-d4" style="justify-content:center;">
+                <a href="https://wa.me/971521791048?text=Hi%20Hakan%2C%20I%20want%20to%20join%20the%20OneBullEx%20AI%20Bot%20waitlist." class="cta cta-primary" target="_blank">
+                    <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.492a.75.75 0 00.917.918l4.462-1.494A11.943 11.943 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-2.24 0-4.326-.73-6.012-1.966l-.42-.318-3.07 1.027 1.026-3.074-.332-.432A9.96 9.96 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+                    Join WhatsApp Group
+                </a>
+                <a href="https://t.me/OneBullExOfficial" class="cta cta-telegram" target="_blank">
+                    <svg viewBox="0 0 24 24"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.446 1.394c-.14.18-.357.295-.6.295-.002 0-.003 0-.005 0l.213-3.054 5.56-5.022c.24-.213-.054-.334-.373-.121l-6.869 4.326-2.96-.924c-.64-.203-.658-.643.135-.953l11.566-4.458c.538-.196 1.006.128.832.94z"/></svg>
+                    Join Telegram Group
+                </a>
+            </div>
+            <p class="hero-note reveal reveal-d4" style="margin-top:24px;">Join WhatsApp or Telegram · Get the bot access link the moment spots open</p>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-brand">
+            <div class="brand-logo">B</div>
+            <span class="brand-name">OneBullEx <span class="sep">×</span> Hakan Sedefci</span>
+        </div>
+        <div class="footer-links">
+            <a href="https://wa.me/971521791048" target="_blank">WhatsApp</a>
+            <a href="https://t.me/OneBullExOfficial" target="_blank">Telegram</a>
+            <a href="#">Privacy</a>
+            <a href="#">Terms</a>
+        </div>
+        <p class="footer-fine">This site is not part of Facebook or endorsed by Facebook. FACEBOOK is a trademark of META, Inc.</p>
+        <p class="footer-fine">Lifetime access applies to bot software only and excludes support, consulting, and private communities. Crypto trading involves significant risk. Past performance is not indicative of future results. Only invest what you can afford to lose. The AI bot does not guarantee profits.</p>
+        <p class="footer-copy">© 2026 OneBullEx × Hakan Sedefci. All rights reserved.</p>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // ===== SPOTLIGHT CURSOR =====
+        const spotlight = document.getElementById('spotlight');
+        let sx = window.innerWidth / 2, sy = window.innerHeight / 2;
+        let cx = sx, cy = sy;
+        document.addEventListener('mousemove', e => { sx = e.clientX; sy = e.clientY; });
+        function moveSpotlight() {
+            cx += (sx - cx) * 0.1;
+            cy += (sy - cy) * 0.1;
+            spotlight.style.transform = `translate(${cx}px, ${cy}px) translate(-50%, -50%)`;
+            requestAnimationFrame(moveSpotlight);
+        }
+        moveSpotlight();
+
+        // ===== SCROLL REVEAL =====
+        const io = new IntersectionObserver((entries) => {
+            entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+        }, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+        document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+        // ===== COUNTDOWN =====
+        const target = new Date('2026-05-13T12:00:00+04:00').getTime();
+        function tick() {
+            const diff = target - Date.now();
+            if (diff <= 0) return;
+            const d = Math.floor(diff / 864e5);
+            const h = Math.floor((diff % 864e5) / 36e5);
+            const m = Math.floor((diff % 36e5) / 6e4);
+            const s = Math.floor((diff % 6e4) / 1e3);
+            document.getElementById('days').textContent = String(d).padStart(2,'0');
+            document.getElementById('hours').textContent = String(h).padStart(2,'0');
+            document.getElementById('mins').textContent = String(m).padStart(2,'0');
+            document.getElementById('secs').textContent = String(s).padStart(2,'0');
+        }
+        tick(); setInterval(tick, 1000);
+
+        // ===== FAQ =====
+        document.querySelectorAll('.faq-q').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const item = btn.parentElement;
+                const answer = item.querySelector('.faq-a');
+                const open = item.classList.contains('active');
+                document.querySelectorAll('.faq-item').forEach(i => {
+                    i.classList.remove('active');
+                    i.querySelector('.faq-a').classList.remove('open');
+                });
+                if (!open) { item.classList.add('active'); answer.classList.add('open'); }
+            });
+        });
+
+        // ===== LIVE CHART =====
+        const chartLine = document.getElementById('chartLine');
+        const chartFill = document.getElementById('chartFill');
+        const liveValue = document.getElementById('liveValue');
+        let chartData = [];
+        const WIDTH = 400, HEIGHT = 200, POINTS = 40;
+
+        function initChart() {
+            let v = 10000;
+            for (let i = 0; i < POINTS; i++) {
+                v += (Math.random() - 0.35) * 200;
+                chartData.push(v);
+            }
+            drawChart();
+        }
+
+        function drawChart() {
+            const min = Math.min(...chartData);
+            const max = Math.max(...chartData);
+            const range = max - min || 1;
+            const stepX = WIDTH / (POINTS - 1);
+            let path = '', fillPath = '';
+            chartData.forEach((v, i) => {
+                const x = i * stepX;
+                const y = HEIGHT - ((v - min) / range) * HEIGHT * 0.9 - HEIGHT * 0.05;
+                if (i === 0) { path += `M ${x},${y}`; fillPath += `M ${x},${HEIGHT} L ${x},${y}`; }
+                else { path += ` L ${x},${y}`; fillPath += ` L ${x},${y}`; }
+            });
+            fillPath += ` L ${WIDTH},${HEIGHT} Z`;
+            chartLine.setAttribute('d', path);
+            chartFill.setAttribute('d', fillPath);
+            const latest = chartData[chartData.length - 1];
+            liveValue.textContent = '$' + latest.toLocaleString('en-US', {maximumFractionDigits: 2});
+        }
+
+        function updateChart() {
+            const last = chartData[chartData.length - 1];
+            const next = last + (Math.random() - 0.35) * 250;
+            chartData.push(next);
+            chartData.shift();
+            drawChart();
+        }
+
+        initChart();
+        setInterval(updateChart, 1500);
+
+        // ===== TRADES FEED =====
+        const tradesList = document.getElementById('tradesList');
+        const pairs = ['BTC/USDT', 'ETH/USDT', 'SOL/USDT', 'BNB/USDT', 'AVAX/USDT', 'LINK/USDT', 'XRP/USDT', 'ARB/USDT'];
+
+        function timeAgo(seconds) {
+            if (seconds < 60) return seconds + 's ago';
+            return Math.floor(seconds / 60) + 'm ago';
+        }
+
+        function makeTrade(secondsAgo = 0) {
+            const type = Math.random() > 0.3 ? 'BUY' : 'SELL';
+            const pair = pairs[Math.floor(Math.random() * pairs.length)];
+            const amount = (Math.random() * 0.5 + 0.01).toFixed(4);
+            const profit = '+$' + (Math.random() * 80 + 5).toFixed(2);
+            return { type, pair, amount, profit, secondsAgo };
+        }
+
+        let trades = [];
+        for (let i = 0; i < 5; i++) trades.push(makeTrade(i * 12 + Math.floor(Math.random() * 8)));
+
+        function renderTrades() {
+            tradesList.innerHTML = '';
+            trades.forEach((t, i) => {
+                const row = document.createElement('div');
+                row.className = 'trade-row';
+                row.style.animationDelay = (i * 0.05) + 's';
+                row.innerHTML = `
+                    <div class="trade-type ${t.type.toLowerCase()}">${t.type}</div>
+                    <div class="trade-pair">${t.pair}</div>
+                    <div class="trade-amount">${t.amount}</div>
+                    <div class="trade-time">${timeAgo(t.secondsAgo)}</div>
+                    <div class="trade-profit">${t.profit}</div>
+                `;
+                tradesList.appendChild(row);
+            });
+        }
+        renderTrades();
+
+        setInterval(() => {
+            trades = trades.map(t => ({ ...t, secondsAgo: t.secondsAgo + 3 }));
+            if (Math.random() > 0.5) {
+                trades.unshift(makeTrade(0));
+                trades = trades.slice(0, 5);
+            }
+            renderTrades();
+        }, 3000);
+
+    </script>
+
+</body>
+</html>
